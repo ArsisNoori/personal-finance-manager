@@ -37,7 +37,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'users.apps.UsersConfig'
+
+    'users.apps.UsersConfig',
+    'finance.apps.FinanceConfig',
+
 ]
 
 AUTH_USER_MODEL = 'users.User'
