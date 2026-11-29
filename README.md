@@ -92,7 +92,7 @@ source venv/bin/activate
 ### 4. Install Dependencies
 
 ```bash
-pip install django djangorestframework
+pip install -r requirements.txt
 ```
 
 ### 5. Apply Migrations
