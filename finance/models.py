@@ -54,3 +54,14 @@ class IncomeSource(models.Model):
     def __str__(self):
         return f'{self.owner.username} - {self.name}'
 
+class Income(models.Model):
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='incomes')
+    source = models.ForeignKey(IncomeSource, on_delete=models.PROTECT, related_name='incomes')
+    account = models.ForeignKey(Account, on_delete=models.PROTECT, related_name='incomes')
+    amount = models.DecimalField(max_digits=15, decimal_places=2)
+    received_at = models.DateTimeField()
+    description = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'{self.source.name} - {self.amount}'
