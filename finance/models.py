@@ -44,7 +44,7 @@ class IncomeSource(models.Model):
             )
     name = models.CharField(max_length=100)
     created_at = models.DateTimeField(auto_now_add=True)
-
+    is_active = models.BooleanField(default=True)
     class Meta:
         constraints = [
             models.UniqueConstraint(fields=['name', 'owner'],name='unique_owner_income_source_name'
@@ -53,3 +53,4 @@ class IncomeSource(models.Model):
 
     def __str__(self):
         return f'{self.owner.username} - {self.name}'
+
