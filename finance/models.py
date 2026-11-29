@@ -33,6 +33,14 @@ class Account(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
 
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=('owner', 'title'),name='unique_account_title'
+            )
+        ]
+        
+
     def __str__(self): 
         return self.title
 

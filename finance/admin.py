@@ -28,3 +28,25 @@ class IncomeSource(admin.ModelAdmin):
     search_fields =('name', 'owner__username')
 
     ordering = ['-name']
+
+
+@admin.register(models.Income)
+class Income(admin.ModelAdmin):
+    list_display = (
+        'owner', 
+        'source',
+        'account',
+        'amount',
+        'received_at',
+        'created_at'
+        )
+    
+    list_filter = (
+        'owner__username', 
+        'account', 'amount', 
+        'received_at'
+        )
+
+    search_fields = ('owner__username', 'account', 'amount', 'received_at')
+    ordering = ['-created_at']
+    
