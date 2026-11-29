@@ -6,7 +6,7 @@ class Account(models.Model):
     class AccountType(models.TextChoices):
         BANK = 'BANK',          'Bank',
         CASH = 'CASH',          'Cash',
-        SAVEINGS = 'SAVEINGS',  'Saveings'
+        SAVINGS = 'SAVINGS', 'Savings'
 
     class Currency(models.TextChoices):
         USD = 'USD', 'US Dollar',
@@ -24,10 +24,10 @@ class Account(models.Model):
         max_length=20,
         choices=AccountType.choices
         )
-    currncy = models.CharField(
+    currency = models.CharField(
         max_length=3,
         choices=Currency.choices
-        )
+    )
     is_active = models.BooleanField(default=True)
 
     created_at = models.DateTimeField(auto_now_add=True)
