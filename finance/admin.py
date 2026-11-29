@@ -2,11 +2,9 @@ from django.contrib import admin
 from . import models
 # Register your models here.
 
-from django.contrib import admin
-from .models import Account
 
 
-@admin.register(Account)
+@admin.register(models.Account)
 class AccountAdmin(admin.ModelAdmin):
     list_display = (
         'title',
@@ -20,3 +18,13 @@ class AccountAdmin(admin.ModelAdmin):
     list_filter = ('account_type', 'currency', 'is_active')
     search_fields = ('title', 'owner__username')
     ordering = ('-created_at',)
+
+@admin.register(models.IncomeSource)
+class IncomeSource(admin.ModelAdmin):
+    list_display =('owner', 'name')
+
+    list_filter = ('name', 'owner__username')
+
+    search_fields =('name', 'owner__username')
+
+    ordering = ['-name']

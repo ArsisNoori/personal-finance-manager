@@ -35,3 +35,21 @@ class Account(models.Model):
 
     def __str__(self): 
         return self.title
+
+class IncomeSource(models.Model):
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+          on_delete=models.CASCADE,
+            related_name= 'income_sources'
+            )
+    name = models.CharField(max_length=100)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['name', 'owner'],name='unique_owner_income_source_name'
+            )
+        ]
+
+    def __str__(self):
+        return f'{self.owner.username} - {self.name}'
