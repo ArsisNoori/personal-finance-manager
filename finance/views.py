@@ -1,3 +1,33 @@
 from django.shortcuts import render
-
+from django.db.models import QuerySet
+from rest_framework.generics import ListAPIView, CreateAPIView
+from . models import Account
+from rest_framework .response import Response
+from rest_framework import status
+from rest_framework.permissions import IsAuthenticated
+from .serializers import AccountSerializer, IncomeSerializer
 # Create your views here.
+
+class BaseAccountAPIView:
+    serializer_class = AccountSerializer
+    permission_classes = [IsAuthenticated]
+
+
+class AccountListAPIView(BaseAccountAPIView,ListAPIView):
+  
+    def get_queryset(self):
+        return Account.objects.filter(owner=self.request.user)
+         
+class AccountCreateAPIView(BaseAccountAPIView, CreateAPIView):
+
+    def perform_create(self, serializer):
+        serializer.save(owner=self.request.user)
+        
+
+class BaseIncomeAPIView:
+    serializer_class = IncomeSerializer
+    permission_classes = [IsAuthenticated]
+
+class IncomeCreateAPIView(BaseIncomeAPIView, CreateAPIView):
+    def perform_create(self, serializer):
+        serializer.save(owner=self.request.user)
