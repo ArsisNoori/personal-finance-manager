@@ -16,9 +16,11 @@ class AccountSerializer(serializers.ModelSerializer):
 
 
 class IncomeSerializer(serializers.ModelSerializer):
+    owner_username = serializers.CharField(source='owner.username', read_only=True)
+    source_name = serializers.CharField(source='source.name', read_only=True)
     class Meta:
         model = Income
-        fields = ['owner', 'source', 'account', 'amount', 'received_at', 'description', 'created_at']
+        fields = ['owner', 'owner_username', 'source', 'source_name', 'account', 'amount', 'received_at', 'description', 'created_at']
         read_only_fields = ['created_at', 'owner']
 
     def validate_account(self, value):

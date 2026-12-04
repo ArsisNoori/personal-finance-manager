@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from django.db.models import QuerySet
 from rest_framework.generics import ListAPIView, CreateAPIView
-from . models import Account
+from . models import Account, Income
 from rest_framework .response import Response
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
@@ -31,3 +31,7 @@ class BaseIncomeAPIView:
 class IncomeCreateAPIView(BaseIncomeAPIView, CreateAPIView):
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
+
+class IncomeListAPIView(BaseIncomeAPIView, ListAPIView):
+    def get_queryset(self):
+        return Income.objects.filter(owner=self.request.user).select_related('source', 'account', 'owner')
