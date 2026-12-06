@@ -38,3 +38,22 @@ class IncomeSerializer(serializers.ModelSerializer):
         if value.owner != user:
             raise serializers.ValidationError('این منبع متعلق به شما نسیت. ')
         return value
+
+    def validate_amount(self, value):
+        if value <= 0:
+            raise serializers.ValidationError('مبلغ باید بیشتر از صفر باشد. ')
+        return value
+
+    def validate_description(self, value):
+        if len(value) < 200:
+            raise serializers.ValidationError('توضیحات نمی‌تواند بیشتر از ۲۰۰ کاراکتر باشد.')
+        return value
+
+
+    def validate(self, attrs):
+        account = attrs.get('account', getattr(self.instance.account, None))
+        source = attrs.get('source', getattr(self.instance.source, None))
+        user = self.context['request'].user
+        if account.owner != user or source.owner != user:
+            raise serializers.ValidationError('اطلاعات متعلق به شما نیست.')
+        return attrs
