@@ -6,5 +6,6 @@ urlpatterns=[
     path('account/create/',views.AccountCreateAPIView.as_view(), name='account_create'),
     path('income/create/',views.IncomeCreateAPIView.as_view(), name='income_create'),
     path('incomes/', views.IncomeListAPIView.as_view(), name='incomes'),
-    path('income_detail/<int:pk>/', views.IncomeDetailAPIView.as_view(), name='income_detail')
+    path('incomes/<int:pk>/detail/', views.IncomeDetailAPIView.as_view(), name='income_detail'),
+    path('incomes/<int:pk>/update/', views.IncomeUpdateAPIView.as_view(), name='income_update')
 ]
