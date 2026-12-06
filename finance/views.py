@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from django.db.models import QuerySet
-from rest_framework.generics import ListAPIView, CreateAPIView, RetrieveAPIView, UpdateAPIView
+from rest_framework.generics import ListAPIView, CreateAPIView, RetrieveAPIView, UpdateAPIView, DestroyAPIView
 from . models import Account, Income
 from rest_framework .response import Response
 from rest_framework import status
@@ -41,5 +41,9 @@ class IncomeDetailAPIView(BaseIncomeAPIView, RetrieveAPIView):
         return Income.objects.filter(owner=self.request.user)
 
 class IncomeUpdateAPIView(BaseIncomeAPIView, UpdateAPIView):
+    def get_queryset(self):
+        return Income.objects.filter(owner=self.request.user)
+
+class IncomeDeleteAPIView(BaseIncomeAPIView, DestroyAPIView):
     def get_queryset(self):
         return Income.objects.filter(owner=self.request.user)
