@@ -50,3 +50,21 @@ class Income(admin.ModelAdmin):
     search_fields = ('owner__username', 'account', 'amount', 'received_at')
     ordering = ['-created_at']
     
+@admin.register(models.Expense)
+class Expense(admin.ModelAdmin):
+    list_display =(
+        'title',
+        'owner',
+        'account',
+        'amount',
+        'description',
+        'spent_at',
+        'created_at'
+    )
+    list_filter =(
+        'title',
+        'owner__username',
+        'spent_at'
+    )
+    search_fields = ('owner__username', 'account', 'amount', 'spent_at')
+    ordering = ['-created_at']

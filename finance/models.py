@@ -73,3 +73,15 @@ class Income(models.Model):
 
     def __str__(self):
         return f'{self.source.name} - {self.amount}'
+
+class Expense(models.Model):
+    title = models.CharField(max_length=150)
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='expenses')
+    account = models.ForeignKey(Account, on_delete=models.PROTECT, related_name='expenses')
+    amount = models.DecimalField(max_digits=15, decimal_places=2)
+    description = models.CharField(max_length=250)
+    spent_at = models.DateTimeField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'{self.title} - {self.amount} - {self.owner}'

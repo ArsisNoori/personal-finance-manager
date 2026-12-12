@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from . models import Account, Income
+from . models import Account, Income, Expense
 
 
 class AccountSerializer(serializers.ModelSerializer):
@@ -16,6 +16,7 @@ class AccountSerializer(serializers.ModelSerializer):
 
 
 class IncomeSerializer(serializers.ModelSerializer):
+
     owner_username = serializers.CharField(source='owner.username', read_only=True)
     source_name = serializers.CharField(source='source.name', read_only=True)
     class Meta:
@@ -57,3 +58,24 @@ class IncomeSerializer(serializers.ModelSerializer):
         if account.owner != user or source.owner != user:
             raise serializers.ValidationError('اطلاعات متعلق به شما نیست.')
         return attrs
+
+class ExpenseSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Expense
+
+        fields =['title', 'owner', 'account', 'amount', 'description', 'spent_at', 'created_at']
+        read_only_fields = ['owner', 'created_at']
+
+    def validate_amount(self, value):
+        if value <= 0:
+            raise serializers.ValidationError('مبلغ باید بیشتر صفر باشد. ')
+        return value
+
+    def validate_account(self, value):
+        user = self.context['request'].user
+
+        if value.owner != user:
+            raise serializers.ValidationError('این حساب متعلق به شما نیست. ')
+        if not value.is_active:
+            raise serializers.ValidationError('این حساب غیر فعال هست. ')
+        return value
