@@ -4,39 +4,30 @@ from django.conf import settings
 
 class Account(models.Model):
     class AccountType(models.TextChoices):
-        BANK = 'BANK',          'Bank',
-        CASH = 'CASH',          'Cash',
+        BANK = 'BANK',          'Bank'
+        CASH = 'CASH',          'Cash'
         SAVINGS = 'SAVINGS', 'Savings'
 
     class Currency(models.TextChoices):
-        USD = 'USD', 'US Dollar',
-        EUR = 'EUR', 'Euro',
-        AZN = 'AZN', 'Azerbaijan Manat',
+        USD = 'USD', 'US Dollar'
+        EUR = 'EUR', 'Euro'
+        AZN = 'AZN', 'Azerbaijan Manat'
         IRR = 'IRR', 'Iranian Rial'
-    owner = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-          on_delete=models.CASCADE,
-          related_name='accounts'
-          )
+
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.CASCADE,related_name='accounts')
     title = models.CharField(max_length=100)
-
-    account_type = models.CharField(
-        max_length=20,
-        choices=AccountType.choices
-        )
-    currency = models.CharField(
-        max_length=3,
-        choices=Currency.choices
-    )
+    initial_balance = models.DecimalField(max_digits=15, decimal_places=2, default=0)
+    balance = models.DecimalField(max_digits=15, decimal_places=2, default=0)
+    account_type = models.CharField(max_length=20,choices=AccountType.choices)
+    currency = models.CharField(max_length=3,choices=Currency.choices)
     is_active = models.BooleanField(default=True)
-
     created_at = models.DateTimeField(auto_now_add=True)
 
 
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=('owner', 'title'),name='unique_account_title'
+                fields=('owner', 'title'),name='unique_owner_account_title'
             )
         ]
         
