@@ -4,8 +4,10 @@ from rest_framework.generics import ListAPIView, CreateAPIView, RetrieveAPIView,
 from . models import Account, Income, Expense
 from rest_framework .response import Response
 from rest_framework import status
+from django.db import transaction
 from rest_framework.permissions import IsAuthenticated
 from .serializers import AccountSerializer, IncomeSerializer, ExpenseSerializer
+from .services import decrease_balance
 # Create your views here.
 
 class BaseAccountAPIView:
@@ -52,7 +54,9 @@ class BaseExpenseAPIView:
 
 class ExpenseCreateAPIView(BaseExpenseAPIView, CreateAPIView):
     def perform_create(self, serializer):
-        serializer.save(owner=self.request.user)
+        with transaction.atomic():
+            expense = serializer.save(owner=self.request.user)
+            decrease_balance(expense.account, expense.amount)
 
 class ExpenseListAPIView(BaseExpenseAPIView, ListAPIView):
     def get_queryset(self):
