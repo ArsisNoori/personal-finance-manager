@@ -16,16 +16,16 @@ class AccountAdmin(admin.ModelAdmin):
     )
 
     list_filter = ('account_type', 'currency', 'is_active')
-    search_fields = ('title', 'owner__username')
+    search_fields = ('title', )
     ordering = ('-created_at',)
 
 @admin.register(models.IncomeSource)
 class IncomeSource(admin.ModelAdmin):
     list_display =('owner', 'name')
 
-    list_filter = ('name', 'owner__username')
+    list_filter = ('name', )
 
-    search_fields =('name', 'owner__username')
+    search_fields =('name', )
 
     ordering = ['-name']
 
@@ -42,12 +42,11 @@ class Income(admin.ModelAdmin):
         )
     
     list_filter = (
-        'owner__username', 
         'account', 'amount', 
         'received_at'
         )
 
-    search_fields = ('owner__username', 'account', 'amount', 'received_at')
+    search_fields = ('account', 'amount', 'received_at')
     ordering = ['-created_at']
     
 @admin.register(models.Expense)
@@ -63,8 +62,7 @@ class Expense(admin.ModelAdmin):
     )
     list_filter =(
         'title',
-        'owner__username',
         'spent_at'
     )
-    search_fields = ('owner__username', 'account', 'amount', 'spent_at')
+    search_fields = ( 'account', 'amount', 'spent_at')
     ordering = ['-created_at']
