@@ -1,6 +1,24 @@
 from django.db import models
 from django.conf import settings
+from django.utils import timezone
 # Create your models here.
+class ActiveManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(deleted_at__isnull=True)
+
+class SoftDeleteModel(models.Model):
+    deleted_at = models.DateTimeField(blank=True, null=True)
+    objects = ActiveManager()
+    all_objects = models.Manager()
+    class Meta:
+        abstract = True
+
+    def soft_delete(self):
+        self.deleted_at = timezone.now()
+        self.save(update_fields=['deleted_at'])
+
+
+
 
 class Account(models.Model):
     class AccountType(models.TextChoices):
@@ -17,7 +35,6 @@ class Account(models.Model):
     owner = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.CASCADE,related_name='accounts')
     title = models.CharField(max_length=100)
     initial_balance = models.DecimalField(max_digits=15, decimal_places=2, default=0)
-    balance = models.DecimalField(max_digits=15, decimal_places=2, default=0)
     account_type = models.CharField(max_length=20,choices=AccountType.choices)
     currency = models.CharField(max_length=3,choices=Currency.choices)
     is_active = models.BooleanField(default=True)
@@ -53,7 +70,7 @@ class IncomeSource(models.Model):
     def __str__(self):
         return f'{self.owner.username} - {self.name}'
 
-class Income(models.Model):
+class Income(SoftDeleteModel):
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='incomes')
     source = models.ForeignKey(IncomeSource, on_delete=models.PROTECT, related_name='incomes')
     account = models.ForeignKey(Account, on_delete=models.PROTECT, related_name='incomes')
@@ -65,7 +82,7 @@ class Income(models.Model):
     def __str__(self):
         return f'{self.source.name} - {self.amount}'
 
-class Expense(models.Model):
+class Expense(SoftDeleteModel):
     title = models.CharField(max_length=150)
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='expenses')
     account = models.ForeignKey(Account, on_delete=models.PROTECT, related_name='expenses')
