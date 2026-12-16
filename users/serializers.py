@@ -1,7 +1,7 @@
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
 from rest_framework import serializers
-
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 User = get_user_model()
 
 class RegisterSerializer(serializers.ModelSerializer):
@@ -25,10 +25,32 @@ class RegisterSerializer(serializers.ModelSerializer):
     def validate(self, attrs):
         if attrs.get('password') != attrs.get('password2'):
             raise serializers.ValidationError({'password2': 'رمزها یکسان نیستند.'})
-        user = User(email=attrs.get('email'), first_name=attrs.get('first_name', ''), last_name=attrs.get('last_name', ''))
+        user = User(
+            email=attrs.get('email'),
+              first_name=attrs.get('first_name', ''),
+                last_name=attrs.get('last_name', '')
+                )
         validate_password(attrs.get('password'), user)
         return attrs
 
     def create(self, validated_data):
         validated_data.pop('password2')
         return User.objects.create_user(**validated_data)
+
+class LoginSerializer(TokenObtainPairSerializer):
+    @classmethod
+    def get_token(cls, user):
+        token = super().get_token(user)
+        token['email'] = user.email
+        return token
+
+    def validate(self, attrs):
+        attrs[self.username_field] = attrs[self.username_field].lower()
+        data = super().validate(attrs)
+        data['user'] = {
+            'id': self.user.id,
+            'email': self.user.email,
+            'first_name': self.user.first_name,
+            'last_name': self.user.last_name
+        }
+        return data
