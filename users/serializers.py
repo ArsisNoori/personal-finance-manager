@@ -54,3 +54,10 @@ class LoginSerializer(TokenObtainPairSerializer):
             'last_name': self.user.last_name
         }
         return data
+
+
+class UserProfileSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ['id', 'email', 'first_name', 'last_name', 'date_joined']
+        read_only_fields = ['id', 'email', 'date_joined']

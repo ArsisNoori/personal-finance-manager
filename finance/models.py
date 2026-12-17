@@ -32,7 +32,7 @@ class Account(models.Model):
         AZN = 'AZN', 'Azerbaijan Manat'
         IRR = 'IRR', 'Iranian Rial'
 
-    owner = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.CASCADE,related_name='accounts')
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT,related_name='accounts')
     title = models.CharField(max_length=100)
     initial_balance = models.DecimalField(max_digits=15, decimal_places=2, default=0)
     account_type = models.CharField(max_length=20,choices=AccountType.choices)

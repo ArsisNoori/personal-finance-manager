@@ -40,7 +40,7 @@ INSTALLED_APPS = [
 
     # Third-party apps
     'rest_framework',
-    'rest_framework_simplejwt.token_blacklist'
+    "rest_framework_simplejwt.token_blacklist",
 
     # Local apps
     'users.apps.UsersConfig',
@@ -150,9 +150,12 @@ REST_FRAMEWORK = {
     ],
     'DEFAULT_THROTTLE_CLASSES': ['rest_framework.throttling.AnonRateThrottle'],
     'DEFAULT_THROTTLE_RATES': {
-    'anon': '20/hour',
-    'login': '5/minute',
-    },
+        'anon': '20/hour',
+        'login': '5/minute',},
+    'DEFAULT_FILTER_BACKEND' : [
+        
+    ]
+
 }
 
 from datetime import timedelta
@@ -160,5 +163,7 @@ from datetime import timedelta
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=15),
     'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
-    'ROTATE_REFRESH_TOKENS': True,
+    'ROTATE_REFRESH_TOKENS': False,
+    'BLACKLIST_AFTER_ROTATION': True,
+    'AUTH_HEADER_TYPES': ('Bearer',),
 }
