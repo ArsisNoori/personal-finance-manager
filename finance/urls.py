@@ -1,9 +1,11 @@
 from django.urls import path
 from . import views
+from rest_framework.routers import SimpleRouter
 
-urlpatterns=[
-    path('accounts/',views.AccountListAPIView.as_view(), name='accounts'),
-    path('account/create/',views.AccountCreateAPIView.as_view(), name='account_create'),
+router = SimpleRouter()
+router.register('accounts', views.AccountViewSet, basename='account')
+
+urlpatterns = [
     path('income/create/',views.IncomeCreateAPIView.as_view(), name='income_create'),
     path('incomes/', views.IncomeListAPIView.as_view(), name='incomes'),
     path('incomes/<int:pk>/detail/', views.IncomeDetailAPIView.as_view(), name='income_detail'),
@@ -16,3 +18,5 @@ urlpatterns=[
     path('expenses/<int:pk>/delete/',views.ExpenseDeleteAPIView.as_view(), name='expense_delete')
 
 ]
+
+urlpatterns += router.urls

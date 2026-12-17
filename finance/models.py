@@ -1,6 +1,7 @@
 from django.db import models
 from django.conf import settings
 from django.utils import timezone
+from django.db.models import Q
 # Create your models here.
 class ActiveManager(models.Manager):
     def get_queryset(self):
@@ -39,18 +40,23 @@ class Account(models.Model):
     currency = models.CharField(max_length=3,choices=Currency.choices)
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
-
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
+        ordering = ['title']
         constraints = [
             models.UniqueConstraint(
                 fields=('owner', 'title'),name='unique_owner_account_title'
-            )
+            ),
+            models.CheckConstraint(
+                condition=Q(initial_balance__gte=0),
+                name= 'account_initial_balance_gte_0'
+            ),
         ]
         
 
     def __str__(self): 
-        return self.title
+        return f'{self.title} - {self.currency}'
 
 class IncomeSource(models.Model):
     owner = models.ForeignKey(
@@ -68,7 +74,7 @@ class IncomeSource(models.Model):
         ]
 
     def __str__(self):
-        return f'{self.owner.username} - {self.name}'
+        return f'{self.owner.get_username()} - {self.name}'
 
 class Income(SoftDeleteModel):
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='incomes')

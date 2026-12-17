@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     # Third-party apps
     'rest_framework',
     "rest_framework_simplejwt.token_blacklist",
+    'django_filters',
 
     # Local apps
     'users.apps.UsersConfig',
@@ -152,8 +153,9 @@ REST_FRAMEWORK = {
     'DEFAULT_THROTTLE_RATES': {
         'anon': '20/hour',
         'login': '5/minute',},
-    'DEFAULT_FILTER_BACKEND' : [
-        
+    'DEFAULT_FILTER_BACKENDS': [
+        'django_filters.rest_framework.DjangoFilterBackend',
+        'rest_framework.filters.OrderingFilter',
     ]
 
 }
